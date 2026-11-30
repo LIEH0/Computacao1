@@ -3,18 +3,18 @@
 #include <string.h>
 #include <time.h>
 //------------------------------- CONSTANTES
-#define LINHAS        5
-#define COLUNAS       10
-#define CASA_FINAL    50
-#define MAX_JOGADAS   1000
+#define LINHAS 5
+#define COLUNAS 10
+#define CASA_FINAL 50
+#define MAX_JOGADAS 1000
 
-#define USAR_CORES    1
+#define USAR_CORES 1 //1 cor 0 sem cor
 
 #define JOGADOR_A 0
 #define JOGADOR_B 1
-#define ROBO_C    2
+#define ROBO_C 2
 
-//---------------------------- VARIAVEIS GLOBAIS
+//---------------------------- VARIAVEIS
 int tabuleiro[LINHAS][COLUNAS];
 int cartas[3][3];
 int posicoes[3];
