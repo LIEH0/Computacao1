@@ -3,14 +3,14 @@
 #include <string.h>
 #include <time.h>
 //------------------------------- CONSTANTES
-#define LINHAS 5
-#define COLUNAS 10
+#define LINHAS 10
+#define COLUNAS 5
 #define CASA_FINAL 50
 #define MAX_JOGADAS 1000
 #define JOGADOR_A 0
 #define JOGADOR_B 1
 #define ROBO_C 2
-//------------------------------- VARIAVEIS DO JOGO
+//------------------------------- VARIAVEIS
 int tabuleiro[LINHAS][COLUNAS];
 int cartas[3][3];
 int posicoes[3];
@@ -43,7 +43,7 @@ char corParticipante[3][12] = { "\033[1;34m", "\033[1;33m", "\033[1;35m" };
 char corVerde[12]    = "\033[1;32m";
 char corVermelho[12] = "\033[1;31m";
 char corReset[12]    = "\033[0m";
-//------------------------------- ENTRADA DE DADOS
+//------------------------------- DADOS
 int lerNumero(char pergunta[], int minimo, int maximo) {
 	int numero;
 	int caractere;
@@ -79,7 +79,7 @@ void inicializarTabuleiro() {
 		int linha = LINHAS - 1 - faixa;
 		for (int p = 0; p < COLUNAS; p++) {
 			int coluna;
-			if (faixa % 2 == 0) {
+			if (faixa % 2 == 1) {
 				coluna = COLUNAS - 1 - p;
 			} else {
 				coluna = p;
@@ -129,7 +129,7 @@ void embaralharCartas() {
 		cartas[k / 3][k % 3] = valores[k];
 	}
 }
-//------------------------------- TEXTO DO ATALHO
+//------------------------------- ATALHO
 void atalhoTexto(int chegada, int destino, char texto[]) {
 	if (chegada < 0) {
 		strcpy(texto, "-");
@@ -207,7 +207,7 @@ void mostrarLegenda() {
 	printf("  %s-%s atalho negativo: 14->7, 30->21, 47->15\n", corVermelho, corReset);
 }
 void mostrarCartas(int revelada) {
-	printf("\nCARTAS (posicao:valor)\n");
+	printf("\nCARTAS\n");
 	for (int l = 0; l < 3; l++) {
 		printf("  ");
 		for (int c = 0; c < 3; c++) {
@@ -223,22 +223,22 @@ void mostrarCartas(int revelada) {
 }
 void mostrarJogadores() {
 	char atalho[20];
-	printf("\nSITUACAO DOS PARTICIPANTES\n");
-	printf("+---------+-------+-------+----------------+-----------+---------------+\n");
-	printf("| Jogador | Carta | Saida | Chegada normal | Atalho    | Posicao final |\n");
-	printf("+---------+-------+-------+----------------+-----------+---------------+\n");
+	printf("\n SITUACAO DOS PARTICIPANTES\n");
+	printf(" +---------+-------+-------+----------------+-----------+---------------+\n");
+	printf(" | Jogador | Carta | Saida | Chegada normal | Atalho    | Posicao final |\n");
+	printf(" +---------+-------+-------+----------------+-----------+---------------+\n");
 	for (int i = 0; i < 3; i++) {
 		atalhoTexto(ultimaChegada[i], ultimoAtalho[i], atalho);
 		if (ultimaCarta[i] < 0) {
-			printf("| %s%-7c%s | %5s | %5s | %14s | %-9s | %13d |\n",
+			printf(" | %s%-7c%s | %5s | %5s | %14s | %-9s | %13d |\n",
 			       corParticipante[i], letras[i], corReset, "-", "-", "-", atalho, posicoes[i]);
 		} else {
-			printf("| %s%-7c%s | %5d | %5d | %14d | %-9s | %13d |\n",
+			printf(" | %s%-7c%s | %5d | %5d | %14d | %-9s | %13d |\n",
 			       corParticipante[i], letras[i], corReset,
 			       ultimaCarta[i], ultimaSaida[i], ultimaChegada[i], atalho, posicoes[i]);
 		}
 	}
-	printf("+---------+-------+-------+----------------+-----------+---------------+\n");
+	printf(" +---------+-------+-------+----------------+-----------+---------------+\n");
 }
 void mostrarHistorico() {
 	char atalho[20];
